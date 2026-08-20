@@ -231,6 +231,10 @@ func (r *autoRedirect) setupNFTables() error {
 				},
 			},
 		})
+		err := r.nftablesCreateExcludeRules(nft, table, chainPreRoutingUDP)
+		if err != nil {
+			return E.Cause(err, "create prerouting udp exclude rules")
+		}
 		nft.AddRule(&nftables.Rule{
 			Table: table,
 			Chain: chainPreRoutingUDP,
